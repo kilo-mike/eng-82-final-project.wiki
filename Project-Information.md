@@ -1,7 +1,7 @@
 Welcome to the eng-82-final-project wiki!
 
 Git Branch Rule:
-* Naming convention: (feature)(ticket number)-(small description) f76-prevWeekAccess
+* Naming convention: f(ticket number)-(small description) e.g. f76-prevWeekAccess
 
 When pushing code:
 * feature to dev - code approved by 2 members
