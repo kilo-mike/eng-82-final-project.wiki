@@ -55,3 +55,17 @@ Running a test with just one browser:
         Assertions.assertEquals("http://localhost:8080/login", driver.getCurrentUrl());
     }
 ```
+Closing all windows and the service (make sure factory is declared on class level)
+```
+    @AfterEach
+    void closeBrowser() {
+        driver.close();
+    }
+
+
+    @AfterAll
+    static void tearDown() {
+        webDriverFactory.endAllServices();
+    }
+}
+```
