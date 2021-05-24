@@ -55,6 +55,36 @@ Running a test with just one browser:
         Assertions.assertEquals("http://localhost:8080/login", driver.getCurrentUrl());
     }
 ```
+There are 3 versions of getWebDriver. Just specifying the driver type provides a 500x1200 window.
+
+The dimensions can also be specified by passing in the width and height respectively after the device type:
+```
+    @Test
+    @DisplayName("Testing a specific window size")
+    void testingASpecificWindowSize() {
+        driver = webDriverFactory.getWebDriver(WebDriverTypes.CHROME, 500, 1000);
+        driver.get("http://localhost:8080");
+        Assertions.assertEquals(new Dimension(500,1000), driver.manage().window().getSize());
+    }
+```
+
+The device can also be specified by passing in a device from the DeviceTypes enum:
+```
+    @ParameterizedTest
+    @EnumSource(DeviceTypes.class)
+    @DisplayName("Testing all devices")
+    void testingAllDevices(DeviceTypes device) {
+        driver = webDriverFactory.getWebDriver(WebDriverTypes.CHROME, device);
+        driver.get("http://localhost:8080");
+        Assertions.assertEquals("http://localhost:8080/login", driver.getCurrentUrl());
+
+    }
+```
+
+New devices can easily be added by a tester inside the enum.
+
+
+
 Closing all windows and the service (make sure factory is declared on class level)
 ```
     @AfterEach
